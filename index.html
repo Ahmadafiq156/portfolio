@@ -2388,19 +2388,21 @@
           title: 'Construction Safety Training Simulation',
           cat: 'game',
           catLabel: 'Unity & Games',
-          status: 'Final Year Project (BITE) · Featured',
+          status: 'Final Year Project (BITE) · Gameplay & Itch.io',
           role: 'Solo Developer',
           featured: true,
           img: 'assets/psm.png',
-          tags: ['Unity 6', 'C#', 'URP', 'Simulation'],
-          summary: 'First-person Unity 6 safety simulation featuring PPE inspection, hazard decisions, and a dynamic risk meter.',
+          youtubeId: '27gcuMx8UIM',
+          tags: ['Unity 6', 'C#', 'URP', 'itch.io'],
+          summary: 'First-person Unity 6 safety simulation featuring PPE inspection, hazard decisions, and a dynamic risk meter—with gameplay video and playable build.',
           challenge: 'Static safety slides fail to build real situational awareness. The goal was to craft a realistic first-person interactive simulation where safety choices visibly shift site risk.',
           highlights: [
             'Architected modular C# raycast inspection workflows for worker PPE verification and hazard spotting.',
             'Built a real-time dynamic Risk Meter responding immediately to player safety decisions.',
-            'Rendered in Unity 6 + URP with clear HUD feedback and iterative playtesting.'
+            'Rendered in Unity 6 + URP and published on itch.io with full gameplay showcase.'
           ],
-          link: null,
+          link: 'https://ahmadafiq1506.itch.io/construction-safety-training-simulation',
+          linkLabel: 'Play on itch.io ↗',
           fallbackTheme: 'from-amber-400/25 via-sky-500/20 to-emerald-400/20',
           fallbackIcon: 'unity-safety'
         },
@@ -2433,7 +2435,7 @@
           status: 'Workshop II · Completed',
           role: 'Game Artist & Level Designer',
           featured: false,
-          img: 'assets/workshop2.png',
+          img: 'assets/workshop2.webp',
           tags: ['Game Art', 'Level Design', 'Teamwork'],
           summary: 'Collaborative stealth game shaped through cohesive visual direction, custom assets, and multi-route levels.',
           challenge: 'Design readable stealth spaces where players can intuitively read sightlines, cover paths, and patrol timing.',
@@ -2451,19 +2453,21 @@
           title: 'Shadow Escape',
           cat: 'game',
           catLabel: 'Unity & Games',
-          status: 'Solo Unity Game · Completed',
+          status: 'Solo Unity Game · Gameplay & Itch.io',
           role: 'Solo Developer',
           featured: false,
           img: 'assets/shadow-escape.png',
-          tags: ['Unity', 'C#', 'Level Design'],
-          summary: 'Solo Unity C# game built end-to-end from core concept through gameplay loops and level iteration.',
+          youtubeId: 'Myo2CahO-RE',
+          tags: ['Unity', 'C#', 'Level Design', 'itch.io'],
+          summary: 'Solo Unity C# game built end-to-end from core concept through gameplay loops, with full gameplay video and playable itch.io release.',
           challenge: 'Deliver a complete, atmospheric solo game experience covering mechanics coding, detection states, and progressive level design.',
           highlights: [
             'Engineered player movement, enemy detection states, and win/loss loops in C#.',
             'Iterated lighting contrast and pacing for strong spatial readability.',
-            'Delivered complete menus, audio cues, and playable build.'
+            'Delivered complete menus, audio cues, and playable build on itch.io.'
           ],
-          link: null,
+          link: 'https://ahmadafiq1506.itch.io/shadow-escape',
+          linkLabel: 'Play on itch.io ↗',
           fallbackTheme: 'from-violet-500/30 via-slate-700/30 to-cyan-400/20',
           fallbackIcon: 'shadow'
         },
@@ -2649,7 +2653,7 @@
             : '';
 
           const cardCta = p.youtubeId
-            ? `<span class="shrink-0 inline-flex items-center gap-1 rounded-full badge-accent px-2.5 py-1 font-mono text-[11px] font-semibold transition-transform group-hover:scale-105">▶ Play Video</span>`
+            ? `<span class="shrink-0 inline-flex items-center gap-1 rounded-full badge-accent px-2.5 py-1 font-mono text-[11px] font-semibold transition-transform group-hover:scale-105">▶ ${p.linkLabel ? 'Gameplay & Play' : 'Play Video'}</span>`
             : `<span class="shrink-0 font-heading text-xs font-bold text-accent transition-transform group-hover:translate-x-1">Case Study →</span>`;
 
           return `
@@ -2762,7 +2766,13 @@
           .join('');
 
         const act = document.getElementById('case-action');
-        if (p.youtubeId && p.link) {
+        if (p.linkLabel && p.link) {
+          act.href = p.link;
+          act.target = '_blank';
+          act.rel = 'noreferrer';
+          act.className = 'inline-flex items-center gap-2 rounded-2xl bg-accent-glow px-5 py-3 font-heading text-xs font-bold text-slate-950';
+          act.textContent = p.linkLabel;
+        } else if (p.youtubeId && p.link) {
           // Subtle secondary fallback link since video already plays directly in-page
           act.href = p.link;
           act.target = '_blank';
