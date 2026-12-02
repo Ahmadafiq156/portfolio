@@ -473,6 +473,20 @@
       animation: archBreath 4.6s ease-in-out infinite;
     }
 
+    @keyframes liveSiteScroll {
+      0%, 14%   { transform: translateY(0%); }
+      38%, 52%  { transform: translateY(-34%); }
+      76%, 90%  { transform: translateY(-64%); }
+      100%      { transform: translateY(0%); }
+    }
+    .live-site-viewport {
+      animation: liveSiteScroll 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+    }
+    .group:hover .live-site-viewport {
+      animation-play-state: paused;
+    }
+
     /* Skill Bar Fill */
     .skill-fill {
       width: 0%;
@@ -2364,22 +2378,24 @@
       const PROJECTS = [
         {
           idx: '01',
-          title: 'Company Website & Interactive Web System',
+          title: 'BlindsXpert — Company Website & Web System',
           cat: 'web',
           catLabel: 'Web & Systems',
-          status: 'Production Intern Project · Live UI',
+          status: 'Production Intern Project · Live Site',
           role: 'Multimedia & Web System Application Intern',
           featured: true,
           img: null,
-          tags: ['HTML5/CSS3', 'JavaScript', 'Web System', 'Scroll UX'],
-          summary: 'Redesigned company website with animated architectural UI, interactive catalog transitions, and web system architecture.',
-          challenge: 'Modernize the company’s digital presence into a fast, high-trust web platform while streamlining interactive product exploration and customer inquiry workflows.',
+          liveUrl: 'https://www.blindsxpert.com.my',
+          tags: ['HTML5/CSS3', 'JavaScript', 'Web System', 'Responsive UI'],
+          summary: 'Redesigned company website for BlindsXpert with modern product showcase, interactive catalog transitions, and responsive web system architecture.',
+          challenge: 'Modernize BlindsXpert’s digital presence into a fast, high-trust web platform while streamlining interactive window blinds exploration and customer inquiry workflows.',
           highlights: [
-            'Designed and engineered the responsive company website with fluid scroll-driven architectural transitions.',
-            'Built interactive visual preview components and modular frontend state logic.',
-            'Optimized performance and mobile ergonomics across all screen sizes.'
+            'Designed and engineered the responsive company website at blindsxpert.com.my with fluid UI transitions.',
+            'Built interactive product catalog browsing and customer inquiry workflows across mobile and desktop.',
+            'Optimized visual hierarchy, page load performance, and cross-browser CSS responsiveness.'
           ],
-          link: null,
+          link: 'https://www.blindsxpert.com.my',
+          linkLabel: 'Visit Live Website ↗',
           fallbackTheme: 'from-cyan-500/25 via-indigo-500/20 to-teal-400/20',
           fallbackIcon: 'arch-live'
         },
@@ -2592,22 +2608,78 @@
       function renderGlassFallback(p) {
         if (p.fallbackIcon === 'arch-live') {
           return `
-            <div class="absolute inset-0 bg-gradient-to-br ${p.fallbackTheme} flex flex-col items-center justify-center p-6">
-              <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 18px 18px;"></div>
-              <div class="relative z-10 w-56 max-w-full rounded-2xl glass-pill p-3.5 space-y-2 shadow-2xl">
-                <div class="flex items-center justify-between text-[9px] font-mono text-slate-300">
-                  <span class="text-accent">LIVE ARCHITECTURE UI</span>
-                  <span>● 60FPS</span>
+            <div class="absolute inset-0 bg-gradient-to-br ${p.fallbackTheme} flex items-center justify-center p-3.5 sm:p-4">
+              <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 16px 16px;"></div>
+              <!-- Live Animated Mini Browser Window -->
+              <div class="relative z-10 w-full max-w-[330px] h-40 rounded-2xl border border-white/25 bg-[#060b16]/95 shadow-[0_18px_45px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col">
+                <!-- Browser Top Chrome -->
+                <div class="flex items-center justify-between px-3 py-1.5 bg-white/[0.06] border-b border-white/10 shrink-0">
+                  <div class="flex items-center gap-1">
+                    <span class="h-2 w-2 rounded-full bg-rose-400/90"></span>
+                    <span class="h-2 w-2 rounded-full bg-amber-300/90"></span>
+                    <span class="h-2 w-2 rounded-full bg-emerald-400/90"></span>
+                  </div>
+                  <div class="flex items-center gap-1.5 rounded-full bg-black/50 border border-white/10 px-2.5 py-0.5 font-mono text-[8px] text-slate-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>blindsxpert.com.my</span>
+                  </div>
+                  <span class="font-mono text-[8px] font-bold text-accent">LIVE</span>
                 </div>
-                <div class="space-y-1.5 py-1">
-                  <div class="arch-mini-slat h-2 w-full rounded-full bg-white/40" style="animation-delay: 0s;"></div>
-                  <div class="arch-mini-slat h-2 w-full rounded-full bg-cyan-300/45" style="animation-delay: 0.25s;"></div>
-                  <div class="arch-mini-slat h-2 w-full rounded-full bg-white/35" style="animation-delay: 0.5s;"></div>
-                  <div class="arch-mini-slat h-2 w-full rounded-full bg-indigo-300/45" style="animation-delay: 0.75s;"></div>
-                </div>
-                <div class="flex items-center justify-between pt-1 border-t border-white/10 font-mono text-[9px] text-slate-300">
-                  <span>Interactive System</span>
-                  <span class="text-emerald-300">Production</span>
+
+                <!-- Auto-Scrolling Website Content -->
+                <div class="relative flex-1 overflow-hidden">
+                  <div class="live-site-viewport p-2.5 space-y-2.5">
+                    <!-- Section 1: Hero & Interactive Louver Banner -->
+                    <div class="rounded-xl border border-white/12 bg-gradient-to-r from-cyan-500/20 via-slate-900 to-indigo-500/20 p-2.5">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <p class="font-mono text-[7px] uppercase tracking-wider text-accent">BlindsXpert Malaysia</p>
+                          <p class="font-heading text-[10px] font-bold text-white leading-tight">Custom Blinds &amp; Window Systems</p>
+                        </div>
+                        <span class="rounded-md bg-accent-glow px-1.5 py-0.5 font-mono text-[7px] font-bold text-slate-950">Explore</span>
+                      </div>
+                      <div class="mt-2 grid grid-cols-4 gap-1">
+                        <div class="arch-mini-slat h-1.5 rounded-full bg-cyan-300/70" style="animation-delay: 0s;"></div>
+                        <div class="arch-mini-slat h-1.5 rounded-full bg-white/60" style="animation-delay: 0.2s;"></div>
+                        <div class="arch-mini-slat h-1.5 rounded-full bg-sky-300/70" style="animation-delay: 0.4s;"></div>
+                        <div class="arch-mini-slat h-1.5 rounded-full bg-indigo-300/70" style="animation-delay: 0.6s;"></div>
+                      </div>
+                    </div>
+
+                    <!-- Section 2: Interactive Product Catalog Grid -->
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between font-mono text-[7px] text-slate-400">
+                        <span>BLINDS COLLECTION</span>
+                        <span class="text-emerald-300">LIVE CATALOG</span>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1.5">
+                        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-1.5">
+                          <div class="h-5 rounded bg-gradient-to-br from-cyan-400/35 to-blue-500/20 mb-1"></div>
+                          <p class="font-heading text-[8px] font-semibold text-white truncate">Korean Combi</p>
+                          <p class="font-mono text-[6.5px] text-slate-400">Day &amp; Night</p>
+                        </div>
+                        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-1.5">
+                          <div class="h-5 rounded bg-gradient-to-br from-indigo-400/35 to-purple-500/20 mb-1"></div>
+                          <p class="font-heading text-[8px] font-semibold text-white truncate">Venetian</p>
+                          <p class="font-mono text-[6.5px] text-slate-400">Wood &amp; Alu</p>
+                        </div>
+                        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-1.5">
+                          <div class="h-5 rounded bg-gradient-to-br from-emerald-400/35 to-teal-500/20 mb-1"></div>
+                          <p class="font-heading text-[8px] font-semibold text-white truncate">Roller &amp; Zip</p>
+                          <p class="font-mono text-[6.5px] text-slate-400">Motorized</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Section 3: Live Quote & Inquiry System -->
+                    <div class="rounded-xl border border-emerald-400/25 bg-emerald-400/10 p-2 flex items-center justify-between">
+                      <div>
+                        <p class="font-heading text-[8.5px] font-bold text-white">Free Measurement &amp; Quote</p>
+                        <p class="font-mono text-[7px] text-emerald-300">blindsxpert.com.my · Production</p>
+                      </div>
+                      <span class="rounded-full bg-emerald-400/25 border border-emerald-300/40 px-2 py-0.5 font-mono text-[7px] text-emerald-200">Live</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2678,7 +2750,9 @@
 
           const cardCta = p.youtubeId
             ? `<span class="shrink-0 inline-flex items-center gap-1 rounded-full badge-accent px-2.5 py-1 font-mono text-[11px] font-semibold transition-transform group-hover:scale-105">▶ ${p.linkLabel ? 'Gameplay & Play' : 'Play Video'}</span>`
-            : `<span class="shrink-0 font-heading text-xs font-bold text-accent transition-transform group-hover:translate-x-1">Case Study →</span>`;
+            : p.fallbackIcon === 'arch-live'
+              ? `<span class="shrink-0 inline-flex items-center gap-1.5 rounded-full badge-accent px-2.5 py-1 font-mono text-[11px] font-semibold transition-transform group-hover:scale-105"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>Live Interactive UI →</span>`
+              : `<span class="shrink-0 font-heading text-xs font-bold text-accent transition-transform group-hover:translate-x-1">Case Study →</span>`;
 
           return `
             <article
@@ -2746,12 +2820,163 @@
       // Case Study & In-Page Cinema Modal
       const caseModal = document.getElementById('case-modal');
 
+      window.renderLiveSiteIframe = function (container, siteUrl) {
+        if (!container) return;
+        let mode = 'iframe'; // 'iframe' | 'sim'
+        let viewport = 'desktop'; // 'desktop' | 'mobile'
+        let activeTilt = 65;
+        let activeSeries = 'Korean Combi Blinds';
+
+        function draw() {
+          if (mode === 'iframe') {
+            const frameWidthClass = viewport === 'mobile' ? 'max-w-[380px] mx-auto' : 'w-full';
+            container.innerHTML = `
+              <div class="w-full rounded-2xl border border-white/20 bg-[#060b16] overflow-hidden shadow-[0_0_45px_rgba(var(--accent-rgb),0.25)]">
+                <!-- Interactive Glass Browser Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-white/[0.06] border-b border-white/10">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-300 shrink-0"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                    <a href="${siteUrl}" target="_blank" rel="noreferrer" class="ml-1 truncate rounded-full bg-black/55 border border-white/12 px-3 py-0.5 font-mono text-[11px] text-slate-200 hover:border-[var(--accent)] hover:text-accent transition">
+                      ${siteUrl} ↗
+                    </a>
+                  </div>
+                  <div class="flex items-center gap-1 rounded-xl bg-black/45 p-1 border border-white/10 font-mono text-[11px]">
+                    <button type="button" data-vp="desktop" class="px-2.5 py-1 rounded-lg transition ${viewport === 'desktop' ? 'bg-white/15 text-white font-semibold' : 'text-slate-400 hover:text-white'}">Desktop</button>
+                    <button type="button" data-vp="mobile" class="px-2.5 py-1 rounded-lg transition ${viewport === 'mobile' ? 'bg-white/15 text-white font-semibold' : 'text-slate-400 hover:text-white'}">Mobile</button>
+                    <button type="button" data-switch-sim="true" class="px-2.5 py-1 rounded-lg text-accent hover:bg-white/10 transition" title="Switch to Interactive UI Simulator if site blocks iframe">UI Sim</button>
+                  </div>
+                </div>
+
+                <!-- Live Embedded Website Iframe Container -->
+                <div class="relative bg-slate-950 p-2 sm:p-3">
+                  <div id="live-iframe-wrap" class="relative ${frameWidthClass} h-[340px] sm:h-[400px] overflow-hidden rounded-xl border border-white/15 bg-white transition-all duration-300">
+                    <div id="live-iframe-loader" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#060b16] text-center p-4 transition-opacity duration-300">
+                      <span class="h-6 w-6 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin"></span>
+                      <p class="mt-2.5 font-mono text-xs text-slate-300">Loading live preview of blindsxpert.com.my...</p>
+                    </div>
+                    <iframe
+                      id="case-live-iframe"
+                      src="${siteUrl}"
+                      title="BlindsXpert Live Website Preview"
+                      class="h-full w-full border-0 bg-white"
+                      loading="eager"
+                      referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[11px] text-slate-400">
+                    <span>Live iframe preview · Scroll &amp; interact directly inside frame</span>
+                    <button type="button" data-switch-sim="true" class="text-accent hover:underline">Blank frame? Switch to Interactive UI Sim →</button>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            const iframeEl = container.querySelector('#case-live-iframe');
+            const loaderEl = container.querySelector('#live-iframe-loader');
+            iframeEl?.addEventListener('load', () => {
+              if (loaderEl) loaderEl.style.opacity = '0';
+              window.setTimeout(() => loaderEl?.remove(), 320);
+            });
+
+            container.querySelectorAll('[data-vp]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                viewport = btn.dataset.vp;
+                playGlassSFX('tab');
+                draw();
+              });
+            });
+            container.querySelectorAll('[data-switch-sim]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                mode = 'sim';
+                playGlassSFX('tab');
+                draw();
+              });
+            });
+            return;
+          }
+
+          // Fallback Interactive UI Simulator Mode
+          const scale = (1.15 - (activeTilt / 100) * 0.65).toFixed(2);
+          const lux = Math.round(580 * (activeTilt / 100) + 60);
+
+          container.innerHTML = `
+            <div class="w-full rounded-2xl border border-white/20 bg-[#060b16] overflow-hidden shadow-[0_0_45px_rgba(var(--accent-rgb),0.25)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-white/[0.06] border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 rounded-full bg-black/50 border border-white/10 px-3 py-0.5 font-mono text-[11px] text-slate-300">BlindsXpert Interactive UI Simulator</span>
+                </div>
+                <button type="button" data-switch-live="true" class="rounded-xl bg-white/15 px-3 py-1 font-mono text-[11px] font-semibold text-white hover:bg-white/25 transition">
+                  ← Back to Live Iframe
+                </button>
+              </div>
+
+              <div class="p-4 sm:p-5 min-h-[240px] flex flex-col justify-between bg-gradient-to-br from-cyan-500/10 via-[#070d1a] to-indigo-500/10">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div class="sm:col-span-6 space-y-2.5">
+                    <span class="inline-flex items-center gap-1.5 rounded-full badge-accent px-2.5 py-0.5 font-mono text-[10px]">● BLINDSXPERT DAYLIGHT CONTROL</span>
+                    <h4 class="font-heading text-lg font-bold text-white leading-snug">${activeSeries}</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Adjust slat tilt to preview indoor daylight diffusion (${lux} lux) or choose a product range below.</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      ${['Korean Combi Blinds', 'Wooden Venetian', 'Motorized Roller'].map((s) => `
+                        <button type="button" data-demo-series="${s}" class="rounded-lg border px-2.5 py-1 font-mono text-[10px] transition ${activeSeries === s ? 'border-[var(--accent)] bg-[var(--accent)]/20 text-white' : 'border-white/12 bg-white/[0.04] text-slate-300'}">${s}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="sm:col-span-6 rounded-2xl border border-white/15 bg-black/50 p-3.5 space-y-2.5">
+                    <div class="flex justify-between font-mono text-[10px] text-slate-300">
+                      <span>Slat Openness</span>
+                      <span class="text-accent font-bold">${activeTilt}%</span>
+                    </div>
+                    <div class="space-y-1.5 py-1" style="background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), ${(0.12 + activeTilt / 160).toFixed(2)}), transparent 75%);">
+                      <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-cyan-300/70 to-white/60 transition-transform duration-150" style="transform: scaleY(${scale});"></div>
+                      <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-cyan-300/70 to-white/60 transition-transform duration-150" style="transform: scaleY(${scale});"></div>
+                      <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-cyan-300/70 to-white/60 transition-transform duration-150" style="transform: scaleY(${scale});"></div>
+                      <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-cyan-300/70 to-white/60 transition-transform duration-150" style="transform: scaleY(${scale});"></div>
+                    </div>
+                    <input id="demo-louver-range" type="range" min="0" max="100" value="${activeTilt}" class="glass-range w-full" aria-label="Adjust blinds slat openness" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          container.querySelector('[data-switch-live]')?.addEventListener('click', () => {
+            mode = 'iframe';
+            playGlassSFX('tab');
+            draw();
+          });
+          container.querySelectorAll('[data-demo-series]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeSeries = btn.dataset.demoSeries;
+              playGlassSFX('click');
+              draw();
+            });
+          });
+          const slider = container.querySelector('#demo-louver-range');
+          slider?.addEventListener('input', (e) => {
+            activeTilt = Number(e.target.value);
+            draw();
+            container.querySelector('#demo-louver-range')?.focus();
+          });
+        }
+
+        draw();
+      };
+
       window.openCaseModal = function (i) {
         const p = PROJECTS[i];
         if (!p || !caseModal) return;
 
         const mediaEl = document.getElementById('case-media');
-        if (p.youtubeId) {
+        if (p.liveUrl) {
+          mediaEl.className = 'relative w-full bg-black/70 p-3 sm:p-4 border-b border-white/12';
+          window.renderLiveSiteIframe(mediaEl, p.liveUrl);
+        } else if (p.youtubeId) {
           // Responsive 16:9 Frosted Glass Cinema Frame with Embedded YouTube Player
           mediaEl.className = 'relative w-full bg-black/70 p-3 sm:p-4 border-b border-white/12';
           mediaEl.innerHTML = `
@@ -2822,11 +3047,15 @@
       };
 
       function closeCaseModal() {
-        // Immediately stop any embedded YouTube video playback before closing
+        // Immediately stop any embedded YouTube video or live site iframe before closing
         const mediaEl = document.getElementById('case-media');
         const ytIframe = document.getElementById('case-yt-iframe');
+        const liveIframe = document.getElementById('case-live-iframe');
         if (ytIframe) {
           ytIframe.src = '';
+        }
+        if (liveIframe) {
+          liveIframe.src = '';
         }
         if (mediaEl) {
           mediaEl.innerHTML = '';
