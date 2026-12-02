@@ -2367,20 +2367,19 @@
           title: 'Company Website & Interactive Web System',
           cat: 'web',
           catLabel: 'Web & Systems',
-          status: 'Production Intern Project · Demo Video',
+          status: 'Production Intern Project · Live UI',
           role: 'Multimedia & Web System Application Intern',
           featured: true,
-          img: 'https://img.youtube.com/vi/QZSrrUhhF-s/hqdefault.jpg',
-          youtubeId: 'QZSrrUhhF-s',
+          img: null,
           tags: ['HTML5/CSS3', 'JavaScript', 'Web System', 'Scroll UX'],
-          summary: 'Redesigned company website with animated architectural UI, interactive catalog transitions, and web system architecture—with full demo video.',
+          summary: 'Redesigned company website with animated architectural UI, interactive catalog transitions, and web system architecture.',
           challenge: 'Modernize the company’s digital presence into a fast, high-trust web platform while streamlining interactive product exploration and customer inquiry workflows.',
           highlights: [
             'Designed and engineered the responsive company website with fluid scroll-driven architectural transitions.',
             'Built interactive visual preview components and modular frontend state logic.',
             'Optimized performance and mobile ergonomics across all screen sizes.'
           ],
-          link: 'https://youtu.be/QZSrrUhhF-s',
+          link: null,
           fallbackTheme: 'from-cyan-500/25 via-indigo-500/20 to-teal-400/20',
           fallbackIcon: 'arch-live'
         },
@@ -2433,19 +2432,25 @@
           title: 'Sneak Out',
           cat: 'game',
           catLabel: 'Unity & Games',
-          status: 'Workshop II · Completed',
+          status: 'Workshop II · Gameplay Video',
           role: 'Game Artist & Level Designer',
           featured: false,
           img: 'assets/workshop2.webp',
-          tags: ['Game Art', 'Level Design', 'Teamwork'],
-          summary: 'Collaborative stealth game shaped through cohesive visual direction, custom assets, and multi-route levels.',
+          imgFallbacks: [
+            'assets/workshop2.png',
+            'assets/workshop2.jpg',
+            'https://img.youtube.com/vi/QZSrrUhhF-s/hqdefault.jpg'
+          ],
+          youtubeId: 'QZSrrUhhF-s',
+          tags: ['Game Art', 'Level Design', 'Team Project'],
+          summary: 'Collaborative stealth game shaped through cohesive visual direction, custom assets, and multi-route levels—with full gameplay video.',
           challenge: 'Design readable stealth spaces where players can intuitively read sightlines, cover paths, and patrol timing.',
           highlights: [
             'Directed environment art, lighting mood, and custom visual assets.',
             'Balanced multi-route stealth layouts through iterative team playtests.',
-            'Coordinated closely across art and gameplay engineering.'
+            'Produced full gameplay showcase and visual presentation.'
           ],
-          link: null,
+          link: 'https://youtu.be/QZSrrUhhF-s',
           fallbackTheme: 'from-indigo-500/30 via-purple-500/20 to-sky-400/20',
           fallbackIcon: 'stealth'
         },
@@ -2458,14 +2463,17 @@
           role: 'Solo Developer',
           featured: false,
           img: 'assets/shadow-escape.png',
+          imgFallbacks: [
+            'https://img.youtube.com/vi/Myo2CahO-RE/hqdefault.jpg'
+          ],
           youtubeId: 'Myo2CahO-RE',
           tags: ['Unity', 'C#', 'Level Design', 'itch.io'],
-          summary: 'Solo Unity C# game built end-to-end from core concept through gameplay loops, with full gameplay video and playable itch.io release.',
+          summary: 'Solo Unity C# stealth-escape game built end-to-end with gameplay loops, atmospheric lighting, and progressive levels—with gameplay video and playable build.',
           challenge: 'Deliver a complete, atmospheric solo game experience covering mechanics coding, detection states, and progressive level design.',
           highlights: [
             'Engineered player movement, enemy detection states, and win/loss loops in C#.',
             'Iterated lighting contrast and pacing for strong spatial readability.',
-            'Delivered complete menus, audio cues, and playable build on itch.io.'
+            'Published playable build on itch.io alongside full gameplay showcase.'
           ],
           link: 'https://ahmadafiq1506.itch.io/shadow-escape',
           linkLabel: 'Play on itch.io ↗',
@@ -2631,15 +2639,30 @@
 
       const projectsGrid = document.getElementById('projects-grid');
 
+      window.handleProjectImgError = function (imgEl) {
+        const list = (imgEl.dataset.fallbacks || '').split('|').filter(Boolean);
+        const step = Number(imgEl.dataset.fbStep || 0);
+        if (step < list.length) {
+          imgEl.dataset.fbStep = String(step + 1);
+          imgEl.src = list[step];
+        } else {
+          imgEl.style.display = 'none';
+        }
+      };
+
+      function buildProjectImgTag(p, extraClass) {
+        if (!p.img) return '';
+        const fallbacks = Array.isArray(p.imgFallbacks) ? p.imgFallbacks.join('|') : '';
+        return `<img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async" data-fallbacks="${fallbacks}" data-fb-step="0" onerror="handleProjectImgError(this)" class="${extraClass}" />`;
+      }
+
       function renderProjects(filter = 'all') {
         if (!projectsGrid) return;
         const list = PROJECTS.map((p, i) => ({ ...p, i })).filter((p) => filter === 'all' || p.cat === filter);
 
         projectsGrid.innerHTML = list.map((p) => {
           const span = (filter === 'all' && p.featured) ? 'lg:col-span-6' : 'lg:col-span-4';
-          const imgTag = p.img
-            ? `<img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async" onerror="this.style.display='none'" class="relative z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105" />`
-            : '';
+          const imgTag = buildProjectImgTag(p, 'relative z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105');
 
           // Glowing glass "Play Video" overlay for embedded YouTube cinema cards
           const playOverlay = p.youtubeId
@@ -2748,7 +2771,7 @@
           mediaEl.className = 'relative h-56 sm:h-72 w-full overflow-hidden bg-slate-950';
           mediaEl.innerHTML = `
             ${renderGlassFallback(p)}
-            ${p.img ? `<img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async" onerror="this.style.display='none'" class="relative z-10 h-full w-full object-cover" />` : ''}
+            ${buildProjectImgTag(p, 'relative z-10 h-full w-full object-cover')}
             <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#04070d] via-transparent to-transparent"></div>
           `;
         }
